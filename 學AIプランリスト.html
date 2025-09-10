@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學AI - 料金プランのご案内</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .plan-card {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+        .plan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .popular-badge {
+            transform: rotate(45deg);
+            right: -65px;
+            top: 20px;
+        }
+        .point-system-card {
+             background: rgba(255, 255, 255, 0.7);
+             backdrop-filter: blur(10px);
+             border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: all 0.3s ease-in-out;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            cursor: pointer;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f3f4f6;
+            border-radius: 50%;
+            z-index: 10;
+        }
+        .modal-close:hover {
+            background-color: #e5e7eb;
+        }
+        .category-card {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .category-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="gradient-bg text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">學AI <span class="text-blue-600">料金プラン</span></h1>
+            <p class="mt-4 text-lg text-gray-600">あなたの会社に最適な経営参謀AIを選びましょう</p>
+        </header>
+
+        <!-- Point System Section -->
+        <section class="mb-16">
+             <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">補助金・計画書作成を支援するポイント制度</h2>
+            <div class="max-w-4xl mx-auto point-system-card rounded-2xl p-8 shadow-lg">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-blue-700">ポイントで専門的な書類作成を自動化</h3>
+                        <p class="text-gray-600 mb-4">月額プランとは別に、必要な時に必要なだけ。補助金申請や事業計画書のドラフト作成をポイントでご利用いただけます。</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center bg-blue-50 p-3 rounded-lg">
+                                <span class="text-2xl mr-4">🎁</span>
+                                <div>
+                                    <p class="font-bold">初回ログインボーナス</p>
+                                    <p class="text-sm">もれなく<span class="text-blue-600 font-bold text-lg">1</span>ポイントプレゼント！</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center bg-green-50 p-3 rounded-lg">
+                                <span class="text-2xl mr-4">🤝</span>
+                                <div>
+                                    <p class="font-bold">代理店コード入力</p>
+                                    <p class="text-sm">さらに<span class="text-green-600 font-bold text-lg">2</span>ポイント追加！</p>
+                                </div>
+                            </div>
+                        </div>
+                         <p class="text-sm mt-4 text-gray-500">※1ポイント=1万円（税別）で追加購入も可能です。</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-3 text-lg">ポイント利用例：</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between p-2 rounded-md bg-white/50"><span>小規模事業者持続化補助金</span><span class="font-bold text-blue-600">1 P</span></li>
+                            <li class="flex justify-between p-2 rounded-md bg-white/50"><span>ものづくり補助金</span><span class="font-bold text-blue-600">2 P</span></li>
+                            <li class="flex justify-between p-2 rounded-md bg-white/50"><span>事業承継・新事業進出補助金</span><span class="font-bold text-blue-600">3 P</span></li>
+                            <li class="flex justify-between p-2 rounded-md bg-white/50"><span>経営力向上計画</span><span class="font-bold text-blue-600">1 P</span></li>
+                            <li class="flex justify-between p-2 rounded-md bg-white/50"><span>経営革新計画</span><span class="font-bold text-blue-600">3 P</span></li>
+                            <li class="flex justify-between p-2 rounded-md bg-white/50 text-gray-500"><span>省力化補助金 (予定)</span><span class="font-bold text-gray-500">3 P</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Plans -->
+        <section>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-screen-xl mx-auto">
+                <!-- Trial Plan -->
+                <div class="plan-card bg-white rounded-2xl p-8 flex flex-col border-2 border-dashed border-yellow-500" data-plan="trial">
+                    <div class="flex-grow">
+                        <h3 class="text-2xl font-bold text-center">トライアルプラン</h3>
+                        <p class="text-center text-gray-500 mt-2">まずは全機能をお試し</p>
+                        <div class="text-center my-6">
+                            <span class="text-4xl font-bold">無料</span>
+                            <span class="text-lg font-medium">/ 2週間</span>
+                        </div>
+                         <p class="text-center font-semibold bg-yellow-100 text-yellow-800 rounded-full py-2 px-4 mb-6">導入をご検討中の方向け</p>
+                    </div>
+                    <button class="w-full bg-yellow-500 text-white font-bold py-3 rounded-lg hover:bg-yellow-600 transition-colors mt-4">詳しく見る</button>
+                </div>
+
+                <!-- Light Plan -->
+                <div class="plan-card bg-white rounded-2xl p-8 flex flex-col" data-plan="light">
+                   <div class="flex-grow">
+                        <h3 class="text-2xl font-bold text-center">ライトプラン</h3>
+                        <p class="text-center text-gray-500 mt-2">補助金と日常業務をラクに</p>
+                        <div class="text-center my-6">
+                            <span class="text-4xl font-bold">月額 20,000<span class="text-lg font-medium">円</span></span>
+                            <span class="text-sm text-gray-500">(税別)</span>
+                        </div>
+                        <p class="text-center font-semibold bg-blue-100 text-blue-800 rounded-full py-2 px-4 mb-6">小規模事業者・導入層向け</p>
+                    </div>
+                    <button class="w-full bg-blue-500 text-white font-bold py-3 rounded-lg hover:bg-blue-600 transition-colors mt-4">詳しく見る</button>
+                </div>
+
+                <!-- Standard Plan -->
+                <div class="plan-card bg-white rounded-2xl p-8 flex flex-col border-4 border-green-500 relative overflow-hidden" data-plan="standard">
+                    <div class="absolute top-0 right-0 w-40 h-40">
+                         <div class="absolute popular-badge bg-green-500 text-white text-center font-semibold py-2 w-48">一番人気</div>
+                    </div>
+                    <div class="flex-grow">
+                         <h3 class="text-2xl font-bold text-center">スタンダードプラン</h3>
+                        <p class="text-center text-gray-500 mt-2">売上・採用・営業を伸ばす</p>
+                        <div class="text-center my-6">
+                            <span class="text-4xl font-bold">月額 30,000<span class="text-lg font-medium">円</span></span>
+                            <span class="text-sm text-gray-500">(税別)</span>
+                        </div>
+                        <p class="text-center font-semibold bg-green-100 text-green-800 rounded-full py-2 px-4 mb-6">実務で成果を出したい方向け</p>
+                    </div>
+                    <button class="w-full bg-green-500 text-white font-bold py-3 rounded-lg hover:bg-green-600 transition-colors mt-4">詳しく見る</button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="plan-card bg-white rounded-2xl p-8 flex flex-col" data-plan="pro">
+                    <div class="flex-grow">
+                        <h3 class="text-2xl font-bold text-center">プロプラン</h3>
+                        <p class="text-center text-gray-500 mt-2">会社全体を任せられる経営参謀</p>
+                        <div class="text-center my-6">
+                            <span class="text-4xl font-bold">月額 50,000<span class="text-lg font-medium">円</span></span>
+                            <span class="text-sm text-gray-500">(税別)</span>
+                        </div>
+                        <p class="text-center font-semibold bg-indigo-100 text-indigo-800 rounded-full py-2 px-4 mb-6">経営の仕組み化を目指す方向け</p>
+                    </div>
+                    <button class="w-full bg-indigo-500 text-white font-bold py-3 rounded-lg hover:bg-indigo-600 transition-colors mt-4">詳しく見る</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main Modal -->
+    <div id="plan-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="plan-modal-close-btn" class="modal-close">
+                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </div>
+            <div id="modal-header" class="text-center mb-6">
+                 <h2 id="modal-title" class="text-3xl font-bold"></h2>
+                 <p id="modal-subtitle" class="text-gray-500 mt-1"></p>
+            </div>
+            <div id="modal-body" class="text-gray-700 space-y-4"></div>
+        </div>
+    </div>
+    
+    <!-- Category Detail Modal (Sub-modal) -->
+    <div id="category-modal" class="modal-overlay" style="z-index: 1001;">
+        <div class="modal-content !max-w-md">
+             <div id="category-modal-close-btn" class="modal-close">
+                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </div>
+            <h3 id="category-title" class="text-2xl font-bold text-center mb-4"></h3>
+            <ul id="category-features" class="space-y-3"></ul>
+        </div>
+    </div>
+
+
+    <script>
+        const planData = {
+            trial: {
+                title: 'トライアルプラン',
+                subtitle: 'まずは全機能をお試し',
+                categories: [
+                    { title: '全ての機能解放', icon: '✨', features: ['プロプランで提供される全ての機能に自由にアクセスできます。'] },
+                    { title: '50枚の機能利用チケット', icon: '🎫', features: ['様々な機能を自由にお試しいただけます。'] },
+                    { title: '2週間の利用期間', icon: '🗓️', features: ['じっくりと機能の価値をご評価いただけます。'] },
+                ]
+            },
+            light: {
+                title: 'ライトプラン',
+                subtitle: '補助金と日常業務をラクに',
+                categories: [
+                    { 
+                        title: '補助金・事業計画', icon: '🔍', 
+                        features: ['補助金・助成金マッチング診断', 'Gaku-AI機能インフォメーション', '事業計画（簡易）', '収支計画を作成'] 
+                    },
+                    { 
+                        title: 'デイリーAIサポート', icon: '💬', 
+                        features: ['こころのコーチ「にこ」（セルフチェック）', '経営アシスタント「まなぶ君」'] 
+                    },
+                    { 
+                        title: '経営・業務課題解決', icon: '🧩', 
+                        features: ['経営課題・業務課題解決AI', '集客ブースターAI（基本版）', 'マーケティングライターAI', '見積書・請求書・納品書AI', '契約書チェッカーAI', '稟議書類チェッカーAI'] 
+                    },
+                ]
+            },
+            standard: {
+                title: 'スタンダードプラン',
+                subtitle: '売上・採用・営業を伸ばす',
+                isUpgrade: true,
+                basePlan: 'ライト',
+                categories: [
+                    { 
+                        title: '事業計画 Pro', icon: '🏦', 
+                        features: ['事業計画Pro（金融機関対応レベル）', 'マルチAIエキスパートによる最適解提示'] 
+                    },
+                    { 
+                        title: '人材採用・マネジメント', icon: '👨‍🏫', 
+                        features: ['人材特性テスト（トリセツ）', '採用条件生成アシスタント', '採用条件ブラッシュアップ', '履歴書／面接シート評価AI', '面接シミュレーション'] 
+                    },
+                    { 
+                        title: 'マーケティング・営業強化', icon: '🚀', 
+                        features: ['市場調査AI', 'ペルソナ選定AI', 'セールスファネル生成AI', '営業トークスクリプト生成', '営業ロールプレイ', '営業電話トレーニング', '商談シミュレーション', '営業クロージング'] 
+                    },
+                ]
+            },
+            pro: {
+                title: 'プロプラン',
+                subtitle: '会社全体を任せられる経営参謀AI',
+                isUpgrade: true,
+                basePlan: 'スタンダード',
+                categories: [
+                    { 
+                        title: 'ナレッジマネジメント機能', icon: '📚', 
+                        features: ['答えるAIアシスタント', '業務フロー生成AI', 'マニュアル生成AI（完成版）', 'お客様FAQ生成AI', '社内FAQ生成AI', '新人教育支援AI', '社内規定ナビ（業種別対応可）'],
+                        customOption: {
+                            title: 'カスタムナレッジマネジメント (個別お見積り)',
+                            description: '貴社内の膨大な資料をAIが自動で探し出し、質問するだけで回答する高度な仕組みを構築。専門エンジニアが精度を最適化します。',
+                            price: '50万円～'
+                        }
+                    },
+                    { 
+                        title: '経営分析・金融対応', icon: '📈', 
+                        features: ['事業価値シミュレーション', '試算表／決算書から経営レポート作成', '試算表／決算書から資金繰り表作成', '試算表／決算書から事業計画を作成', '融資稟議書（全バージョン対応）'] 
+                    },
+                ]
+            }
+        };
+
+        const planModal = document.getElementById('plan-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalBody = document.getElementById('modal-body');
+        const planModalCloseBtn = document.getElementById('plan-modal-close-btn');
+        const planCards = document.querySelectorAll('.plan-card');
+
+        const categoryModal = document.getElementById('category-modal');
+        const categoryTitle = document.getElementById('category-title');
+        const categoryFeatures = document.getElementById('category-features');
+        const categoryModalCloseBtn = document.getElementById('category-modal-close-btn');
+
+        // Function to open the main modal
+        planCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const planId = card.dataset.plan;
+                const details = planData[planId];
+                
+                modalTitle.textContent = details.title;
+                modalSubtitle.textContent = details.subtitle;
+                
+                modalBody.innerHTML = ''; // Clear previous content
+
+                if(details.isUpgrade) {
+                    const upgradeBanner = document.createElement('div');
+                    upgradeBanner.className = 'bg-blue-50 text-blue-800 p-3 rounded-lg text-center mb-6';
+                    upgradeBanner.innerHTML = `<p class="font-bold">${details.basePlan}プランの全機能を搭載</p>`;
+                    modalBody.appendChild(upgradeBanner);
+                }
+
+                const categoriesGrid = document.createElement('div');
+                categoriesGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+                details.categories.forEach((category, index) => {
+                    const categoryCard = document.createElement('div');
+                    categoryCard.className = 'category-card bg-gray-50 p-4 rounded-lg flex items-center space-x-4';
+                    categoryCard.dataset.planId = planId;
+                    categoryCard.dataset.categoryIndex = index;
+                    categoryCard.innerHTML = `
+                        <span class="text-3xl">${category.icon}</span>
+                        <div>
+                            <h4 class="font-bold text-gray-800">${category.title}</h4>
+                            <p class="text-xs text-gray-500">クリックして詳細を見る</p>
+                        </div>
+                    `;
+                    categoriesGrid.appendChild(categoryCard);
+                });
+
+                modalBody.appendChild(categoriesGrid);
+                planModal.classList.add('active');
+            });
+        });
+
+        // Function to open the category detail modal
+        modalBody.addEventListener('click', (e) => {
+            const card = e.target.closest('.category-card');
+            if (!card) return;
+
+            const planId = card.dataset.planId;
+            const categoryIndex = card.dataset.categoryIndex;
+            const categoryData = planData[planId].categories[categoryIndex];
+
+            categoryTitle.textContent = categoryData.title;
+            categoryFeatures.innerHTML = ''; // Clear list
+
+            categoryData.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start bg-gray-50 p-3 rounded-md';
+                li.innerHTML = `
+                    <svg class="w-5 h-5 text-green-500 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>${feature}</span>`;
+                categoryFeatures.appendChild(li);
+            });
+
+            if(categoryData.customOption) {
+                 const customLi = document.createElement('li');
+                 customLi.innerHTML = `
+                    <div class="bg-indigo-50 p-4 mt-4 rounded-lg border border-dashed border-indigo-300">
+                        <h5 class="font-semibold text-indigo-700">${categoryData.customOption.title}</h5>
+                        <p class="text-xs text-gray-600 mt-1">${categoryData.customOption.description}</p>
+                        <p class="text-right font-bold text-sm text-indigo-600 mt-2">${categoryData.customOption.price}</p>
+                    </div>
+                 `;
+                 categoryFeatures.appendChild(customLi);
+            }
+
+            categoryModal.classList.add('active');
+        });
+
+
+        // Close modal functions
+        const closePlanModal = () => planModal.classList.remove('active');
+        const closeCategoryModal = () => categoryModal.classList.remove('active');
+
+        planModalCloseBtn.addEventListener('click', closePlanModal);
+        planModal.addEventListener('click', (e) => {
+            if (e.target === planModal) closePlanModal();
+        });
+        
+        categoryModalCloseBtn.addEventListener('click', closeCategoryModal);
+        categoryModal.addEventListener('click', (e) => {
+            if (e.target === categoryModal) closeCategoryModal();
+        });
+
+    </script>
+</body>
+</html>
+
